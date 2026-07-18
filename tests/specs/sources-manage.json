@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Manage Scrape Sources",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Configure scraping sources (owner-only)"
+            }
+          }
+        ],
+        "send": {
+          "callback": "sources:manage"
+        }
+      }
+    ]
+  }
+]
