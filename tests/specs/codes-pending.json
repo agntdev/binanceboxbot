@@ -1,19 +1,24 @@
 [
   {
-    "name": "Pending Codes",
+    "name": "Pending Codes shows empty state",
     "steps": [
       {
+        "send": { "text": "/start" },
         "expect": [
+          { "method": "sendMessage", "payload": { "text": "👋 Welcome! Tap a button below to get started." } }
+        ]
+      },
+      {
+        "send": { "callback": "codes:pending" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
           {
             "method": "sendMessage",
             "payload": {
-              "text": "View and manage unposted codes (owner-only)"
+              "text": "No pending codes.\n\nTap ➕ Add code to submit one."
             }
           }
-        ],
-        "send": {
-          "callback": "codes:pending"
-        }
+        ]
       }
     ]
   }
