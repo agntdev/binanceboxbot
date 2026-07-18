@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Pending Codes",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "View and manage unposted codes (owner-only)"
+            }
+          }
+        ],
+        "send": {
+          "callback": "codes:pending"
+        }
+      }
+    ]
+  }
+]
