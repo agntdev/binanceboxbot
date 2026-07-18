@@ -1,19 +1,24 @@
 [
   {
-    "name": "Manage Scrape Sources",
+    "name": "Manage Scrape Sources shows empty state",
     "steps": [
       {
+        "send": { "text": "/start" },
         "expect": [
+          { "method": "sendMessage", "payload": { "text": "👋 Welcome! Tap a button below to get started." } }
+        ]
+      },
+      {
+        "send": { "callback": "sources:manage" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Configure scraping sources (owner-only)"
+              "text": "No scrape sources configured yet.\n\nTap Add source to get started."
             }
           }
-        ],
-        "send": {
-          "callback": "sources:manage"
-        }
+        ]
       }
     ]
   }

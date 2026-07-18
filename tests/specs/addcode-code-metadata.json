@@ -1,19 +1,46 @@
 [
   {
-    "name": "/addcode",
+    "name": "/addcode prompts for a code",
     "steps": [
       {
+        "send": { "text": "/start" },
+        "expect": [
+          { "method": "sendMessage", "payload": { "text": "👋 Welcome! Tap a button below to get started." } }
+        ]
+      },
+      {
+        "send": { "text": "/addcode" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Submit new code with optional metadata (owner-only)"
+              "text": "Send the Binance Crypto Box code to submit it.\n\nYou can also include optional details after the code (e.g. `ABC123 amount:10 currency:USDT`)."
             }
           }
-        ],
-        "send": {
-          "text": "/addcode"
-        }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "addcode button from menu prompts for a code",
+    "steps": [
+      {
+        "send": { "text": "/start" },
+        "expect": [
+          { "method": "sendMessage", "payload": { "text": "👋 Welcome! Tap a button below to get started." } }
+        ]
+      },
+      {
+        "send": { "callback": "addcode:start" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Send the Binance Crypto Box code to submit it.\n\nYou can also include optional details after the code (e.g. `ABC123 amount:10 currency:USDT`)."
+            }
+          }
+        ]
       }
     ]
   }

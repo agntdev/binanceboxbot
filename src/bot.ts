@@ -6,7 +6,21 @@ import { createBot, type BotContext } from "./toolkit/index.js";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  step?:
+    | "idle"
+    | "awaiting_code"
+    | "awaiting_source_url"
+    | "awaiting_channel_id"
+    | "confirming_code"
+    | "confirming_delete_source"
+    | "confirming_delete_code";
+  ownerId?: number;
+  channelId?: string;
+  pendingCode?: string;
+  pendingSourceUrl?: string;
+  pendingDeleteId?: string;
+  pendingSourceId?: string;
+  pendingCodeId?: string;
 }
 
 export type Ctx = BotContext<Session>;
